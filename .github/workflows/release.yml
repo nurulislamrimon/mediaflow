@@ -41,11 +41,13 @@ jobs:
           - name: Linux x64
             os: ubuntu-22.04
             target: x86_64-unknown-linux-gnu
+          # Both macOS builds run on the Intel pool: arm64 runners are capacity-constrained
+          # and jobs there went unassigned. Xcode cross-compiles to Apple Silicon.
           - name: macOS Apple Silicon
-            os: macos-latest
+            os: macos-15-intel
             target: aarch64-apple-darwin
           - name: macOS Intel
-            os: macos-latest
+            os: macos-15-intel
             target: x86_64-apple-darwin
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
