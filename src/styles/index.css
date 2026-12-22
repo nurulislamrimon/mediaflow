@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* Dark mode follows the data-theme attribute set by useThemeEffect, not the OS directly. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Design tokens. Components use the semantic Tailwind names below (bg-surface, text-heading, …);
+ * only this file knows the raw values, so the dark theme is a token swap.
+ */
+:root {
+  --mf-bg: #f3f5f7;
+  --mf-surface: #ffffff;
+  --mf-surface-muted: #f8fafb;
+  --mf-surface-hover: #eef2f5;
+  --mf-border: #e2e8f0;
+  --mf-border-strong: #cbd5e1;
+  --mf-heading: #233d4d;
+  --mf-text: #334155;
+  --mf-muted: #64748b;
+  --mf-primary: #34908b;
+  /* Filled buttons need 4.5:1 with white text; brand #34908b gives 3.8:1. */
+  --mf-primary-strong: #2b7c78;
+  --mf-primary-strong-hover: #236865;
+  --mf-primary-soft: #e6f3f2;
+  --mf-accent: #ea7f45;
+  --mf-accent-soft: #fdf0e8;
+  --mf-danger: #c2410c;
+  --mf-danger-soft: #fdeee6;
+  --mf-success: #15803d;
+  --mf-success-soft: #e8f5ec;
+  --mf-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --mf-bg: #0f171e;
+  --mf-surface: #16212a;
+  --mf-surface-muted: #1a2731;
+  --mf-surface-hover: #1f2e3a;
+  --mf-border: #263543;
+  --mf-border-strong: #344656;
+  --mf-heading: #e6edf2;
+  --mf-text: #c6d1db;
+  --mf-muted: #8d9cab;
+  --mf-primary: #4fb3ad;
+  --mf-primary-strong: #2f8a85;
+  --mf-primary-strong-hover: #389a94;
+  --mf-primary-soft: #183836;
+  --mf-accent: #f0915e;
+  --mf-accent-soft: #3a2619;
+  --mf-danger: #f08a5d;
+  --mf-danger-soft: #3a221a;
+  --mf-success: #4ade80;
+  --mf-success-soft: #173323;
+  --mf-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: var(--mf-bg);
+  --color-surface: var(--mf-surface);
+  --color-surface-muted: var(--mf-surface-muted);
+  --color-surface-hover: var(--mf-surface-hover);
+  --color-border: var(--mf-border);
+  --color-border-strong: var(--mf-border-strong);
+  --color-heading: var(--mf-heading);
+  --color-text: var(--mf-text);
+  --color-muted: var(--mf-muted);
+  --color-primary: var(--mf-primary);
+  --color-primary-strong: var(--mf-primary-strong);
+  --color-primary-strong-hover: var(--mf-primary-strong-hover);
+  --color-primary-soft: var(--mf-primary-soft);
+  --color-accent: var(--mf-accent);
+  --color-accent-soft: var(--mf-accent-soft);
+  --color-danger: var(--mf-danger);
+  --color-danger-soft: var(--mf-danger-soft);
+  --color-success: var(--mf-success);
+  --color-success-soft: var(--mf-success-soft);
+
+  --shadow-card: var(--mf-shadow);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-bg font-sans text-sm text-text antialiased;
+    /* Desktop app: no rubber-band scrolling or text selection on chrome. */
+    overscroll-behavior: none;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
