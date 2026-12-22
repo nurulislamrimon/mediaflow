@@ -4,18 +4,66 @@ A calm, lightweight desktop app for downloading video and audio. Paste a link, p
 
 Built with Tauri 2 (Rust), React and TypeScript. Downloads are powered by [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [FFmpeg](https://ffmpeg.org), which ship inside the installer.
 
-## Download
+## Install
 
-Get the latest installer from **[Releases](https://github.com/nurulislamrimon/mediaflow/releases/latest)**:
+1. Open the **[latest release](https://github.com/nurulislamrimon/mediaflow/releases/latest)** on GitHub.
+2. Scroll down to **Assets** and download the file for your system (see below).
+3. Follow the steps for your OS.
 
-| System | File |
-| --- | --- |
-| Windows 10/11 (64-bit) | `…_x64-setup.exe` or `…_x64_en-US.msi` |
-| macOS Apple Silicon | `…_aarch64.dmg` |
-| macOS Intel | `…_x64.dmg` |
-| Linux | `…_amd64.deb`, `….x86_64.rpm` or `…_amd64.AppImage` |
+yt-dlp and FFmpeg come inside the installer, so there is nothing else to install. The builds aren't code-signed yet, so your OS shows a warning the first time; the steps below cover it.
 
-The builds aren't code-signed yet. The release notes explain how to open them the first time on each OS.
+### Windows 10/11 (64-bit)
+
+1. Download `MediaFlow_<version>_x64-setup.exe`.
+2. Double-click it. If SmartScreen says **"Windows protected your PC"**, click **More info → Run anyway**.
+3. Finish the installer (no admin rights needed), then open **MediaFlow** from the Start menu.
+
+Prefer MSI (e.g. for managed PCs)? Use `MediaFlow_<version>_x64_en-US.msi` instead.
+To uninstall: **Settings → Apps → Installed apps → MediaFlow → Uninstall**.
+
+### macOS
+
+1. Download the DMG for your Mac:
+   - Apple Silicon (M1 or later): `MediaFlow_<version>_aarch64.dmg`
+   - Intel: `MediaFlow_<version>_x64.dmg`
+
+   Not sure? Apple menu → **About This Mac**: "Chip: Apple M…" means Apple Silicon.
+2. Open the DMG and drag **MediaFlow** into **Applications**.
+3. In Applications, **right-click MediaFlow → Open**, then click **Open** in the dialog. (Double-clicking the first time is blocked because the app isn't notarized.)
+4. If macOS says the app **"is damaged and can't be opened"**, run this once in Terminal, then open it again:
+
+   ```bash
+   xattr -cr /Applications/MediaFlow.app
+   ```
+
+To uninstall: drag MediaFlow from Applications to the Trash.
+
+### Linux (64-bit)
+
+**Debian / Ubuntu / Mint** — download `MediaFlow_<version>_amd64.deb`, then:
+
+```bash
+sudo apt install ./MediaFlow_*_amd64.deb
+```
+
+**Fedora / RHEL / openSUSE** — download `MediaFlow-<version>-1.x86_64.rpm`, then:
+
+```bash
+sudo dnf install ./MediaFlow-*.x86_64.rpm      # openSUSE: sudo zypper install ./MediaFlow-*.x86_64.rpm
+```
+
+**Any distribution (no install)** — download `MediaFlow_<version>_amd64.AppImage`, then:
+
+```bash
+chmod +x MediaFlow_*_amd64.AppImage
+./MediaFlow_*_amd64.AppImage
+```
+
+After installing the .deb or .rpm, start **MediaFlow** from your app menu. To uninstall: `sudo apt remove media-flow` (Debian/Ubuntu) or `sudo dnf remove media-flow` (Fedora), or just delete the AppImage.
+
+### Updating
+
+Download and install the newer release the same way; your settings, queue and history are kept. **Settings → General → Check for updates** opens the releases page.
 
 ## Features
 
